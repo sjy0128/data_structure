@@ -1,30 +1,24 @@
 #include <stdio.h>
-#include "queue.h"
+#include "deque.h"
+
+int vp2i(void *vp) {
+    return *((int*)vp);
+}
 
 int main(void) {
-    int a = 3, b = 1, c = 5;
+    int a = 10, b = 20, c = 30;
 
-    Queue *st = queue_create(NULL);
-    Queue *st2 = queue_create(NULL);
-    
-    queue_enqueue(st, &a);
-    queue_enqueue(st, &b);
-    queue_enqueue(st, &c);
-
-    queue_enqueue(st2, &b);
-    queue_enqueue(st2, &b);
-    queue_enqueue(st2, &a);
-    queue_enqueue(st2, &b);
-    queue_enqueue(st2, &c);
-    queue_enqueue(st2, &a);
-
-    while(!queue_is_empty(st)) printf("%d ", *(int*)queue_dequeue(st));
-    printf("\n");
-    while(!queue_is_empty(st2)) printf("%d ", *(int*)queue_dequeue(st2));
-    printf("\n");
-
-    queue_free(st);
-    queue_free(st2);
-
+    Deque *dq = deque_create(NULL);
+    deque_add_front(dq, &a);
+    deque_add_rear(dq, &b);
+    deque_add_front(dq, &c);
+    deque_add_front(dq, &a);
+    deque_add_rear(dq, &b);
+    deque_add_front(dq, &c);
+    while(!deque_is_empty(dq)) {
+        printf("%d\n", vp2i(deque_delete_rear(dq)));
+        printf("%d\n", vp2i(deque_delete_front(dq)));
+    }
+    deque_free(dq);
     return 0;
 }

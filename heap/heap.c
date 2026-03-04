@@ -1,5 +1,5 @@
-#include <stdio.h>
 #include <stdlib.h>
+#include "error.h"
 #include "heap.h"
 
 struct Heap {
@@ -13,8 +13,7 @@ static void heap_realloc(Heap *heap) {
     heap->data = (element *)realloc(heap->data, sizeof(element) * (heap->size *= 2));
     if(!heap->data) {
         free(temp);
-        printf("Realloc Failed\n");
-        exit(1);
+        error("Realloc Failed");
     }
 }
 
@@ -23,10 +22,7 @@ Heap *heap_create(int (*comp)(const element a, const element b)) {
     heap->comp = comp;
     heap->count = 0;
     heap->data = (element *)malloc(sizeof(element) * (heap->size = DEFAULT_HEAP_SIZE));
-    if(!heap->data) {
-        printf("Malloc Failed\n");
-        exit(1);
-    }
+    if(!heap->data) error("Malloc Failed");
     return heap;
 }
 

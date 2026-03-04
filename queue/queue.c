@@ -1,5 +1,5 @@
-#include <stdio.h>
 #include <stdlib.h>
+#include "error.h"
 #include "queue.h"
 
 typedef struct Node {
@@ -15,10 +15,7 @@ struct Queue {
 
 static Node *node_create(element data) {
     Node *node = (Node *)malloc(sizeof(Node));
-    if(!node) {
-        printf("Malloc Failed\n");
-        exit(1);
-    }
+    if(!node) error("Malloc Failed");
     node->data = data;
     node->next = NULL;
     return node;
@@ -26,10 +23,7 @@ static Node *node_create(element data) {
 
 Queue *queue_create(void (*destroy)(element data)) {
     Queue *qu = (Queue *)malloc(sizeof(Queue));
-    if(!qu) {
-        printf("Malloc Failed\n");
-        exit(1);
-    }
+    if(!qu) error("Malloc Failed");
     qu->size = 0;
     qu->front = qu->rear = NULL;
     qu->destroy = destroy;

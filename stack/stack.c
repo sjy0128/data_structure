@@ -1,5 +1,5 @@
-#include <stdio.h>
 #include <stdlib.h>
+#include "error.h"
 #include "stack.h"
 
 typedef struct Node {
@@ -17,10 +17,7 @@ static Node *node_create(element data);
 
 static Node *node_create(element data) {
     Node *node = (Node *)malloc(sizeof(Node));
-    if(!node) {
-        printf("Malloc Failed\n");
-        exit(1);
-    }
+    if(!node) error("Malloc Failed");
     node->data = data;
     node->next = NULL;
     return node;
@@ -28,10 +25,7 @@ static Node *node_create(element data) {
 
 Stack *stack_create(void (*destroy)(element data)) {
     Stack *st = (Stack *)malloc(sizeof(Stack));
-    if(!st) {
-        printf("Malloc Failed\n");
-        exit(1);
-    }
+    if(!st) error("Malloc Failed");
     st->size = 0;
     st->top = NULL;
     st->destroy = destroy;
